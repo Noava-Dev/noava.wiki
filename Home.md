@@ -20,7 +20,7 @@ Welcome to **Noava**, our flashcard-based learning platform. This page documents
 
 ---
 
-## 2. Example `secrets.json` (User Secrets)
+## 2. User Secrets (secrets.json)
 
 Store sensitive credentials locally using **User Secrets** in development.
 
