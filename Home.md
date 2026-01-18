@@ -22,12 +22,13 @@ Welcome to **Noava**, our flashcard-based learning platform. This page documents
 
 ## 2. User Secrets (secrets.json)
 
-Store sensitive credentials locally using **User Secrets** in development.
-
 ```json
 {
   "ConnectionStrings": {
     "DefaultConnection": "Host=localhost;Port=5432;Database=noava;Username=noava_app;Password=YourStrongPassword"
+  },
+  "Clerk": {
+    "SecretKeyDefault": "sk_test_"
   }
 }
 ```
