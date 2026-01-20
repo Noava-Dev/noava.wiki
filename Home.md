@@ -41,13 +41,13 @@ Once your `NoavaDbContext` and entity configurations are ready, run:
 
 ```powershell
 # Create the initial migration
-dotnet ef migrations add InitialCreate
+dotnet ef migrations add InitialCreate --project "noava"
 
-# Apply the migration to the database
-dotnet ef database update
+# Apply the migration to the database 
+dotnet ef database update --project "noava"
 
 # Show all migrations
-dotnet ef migrations list
+dotnet ef migrations list --project "noava"
 ```
 
 > Use a new migration name when adding new entities later like `AddDecksTable`
