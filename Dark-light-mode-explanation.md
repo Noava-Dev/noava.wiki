@@ -34,5 +34,5 @@ function MyPage() {
 
 ***
 ## Examples
-See `Home.tsx` and `FAQ.tsx` for working examples.
+See `Home.tsx` and `FAQ.tsx` for working examples. (Or ask Brent)
 
