@@ -90,3 +90,6 @@ Noava is organized around routes, both in the frontend and backend. Each route c
 │   ├─ NoavaDbContext.cs
 └─ Program.cs
 ```
+
+## 5. Swagger API UI
+Our backend API documentation can be found by starting the .NET backend application and navigating to http://localhost:5000/swagger/index.html in your browser.
