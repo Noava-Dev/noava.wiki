@@ -29,6 +29,8 @@ public/locales/
 
 For new features, you can **add a new JSON file** to keep translations organized.
 
+### Add namespaces to i18n.js in the root of the frontend.
+
 ---
 
 ## Structure Within JSON Files
