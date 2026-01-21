@@ -30,3 +30,9 @@ function MyPage() {
   );
 }
 ```
+
+
+***
+## Examples
+See `Home.tsx` and `FAQ.tsx` for working examples.
+
