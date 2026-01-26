@@ -25,11 +25,13 @@ Welcome to **Noava**, our flashcard-based learning platform. This page documents
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=noava;Username=noava_app;Password=YourStrongPassword"
+    "DefaultConnection": "Host=localhost;Port=5432;Database=noava;Username=noava_app;Password=YourStrongPassword",
+    "AzureBlobStorage": "DefaultEndpointsProtocol=https;AccountName=account;AccountKey=key;EndpointSuffix=core.windows.net"
   },
   "Clerk": {
     "SecretKeyDefault": "sk_test_"
-  }
+  },
+  "FrontendApiUrl": "https://"
 }
 ```
 
