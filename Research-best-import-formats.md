@@ -9,7 +9,7 @@ What file types, formats are common and easy to use? Bulk copy paste? Text forma
 
 ## Findings / Notes
 
-### _Import formats that that may be of interest _
+### _Import formats that that may be of interest_
 
 1. CSV --> excel/google sheets
 2. APKG --> import old anki decks
