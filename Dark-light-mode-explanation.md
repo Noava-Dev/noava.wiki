@@ -1,38 +1,69 @@
-# Dark Mode Guide
+# Dark / Light Mode
 
-## How It Works
-User clicks toggle → Theme changes → `<html class="dark">` → All `dark:` classes activate
+Noava supports Dark and Light Mode using a custom `ThemeContext`. This context exposes a `theme` variable containing the current theme `('light' | 'dark')` and a `toggleTheme()` function to switch between themes at runtime.
 
+The theme is persisted in `localStorage`, applied via the `dark` class on `<html>`, and falls back to the user’s system preference if no saved theme exists.
 
-## Page Template
-```jsx
-function MyPage() {
-  return (
-    <>
-      <Header />
-      
-      {/* Always dark */}
-      <section className="bg-gray-900 py-16">
-        <h1 className="text-white">Title</h1>
-        <p className="text-gray-300">Description</p>
-      </section>
+---
 
-      {/* Content - switches - this is the correct way for supporting both light and dark */}
-      <section className="bg-white dark:bg-gray-900 py-16 min-h-screen">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <h2 className="text-gray-900 dark:text-white">Section</h2>
-          <p className="text-gray-700 dark:text-gray-300">Content</p>
-        </div>
-      </section>
+## How it works
 
-      <Footer />
-    </>
-  );
-}
+Theme handling is centralized in `ThemeContext` and `ThemeProvider`.
+
+Key behaviors:
+- The theme is resolved on first load:
+  - Uses the value stored in `localStorage` if present
+  - Otherwise falls back to `prefers-color-scheme`
+- The active theme is applied by toggling the `dark` class on `document.documentElement`
+- TailwindCSS `dark:` variants rely on this class
+- Theme changes are persisted automatically
+
+There should be **no manual theme logic** outside of this context.
+
+---
+
+## ThemeProvider
+
+`ThemeProvider` must wrap the application (usually at the root level).  
+All components that use `useTheme` depend on this provider.
+
+```tsx
+<ThemeProvider>
+  <App />
+</ThemeProvider>
+
 ```
 
+---
 
-***
-## Examples
-See `Home.tsx` and `FAQ.tsx` for working examples. (Or ask Brent)
+## Toggling the theme
+Do not implement custom toggle buttons unless necessary.  
+Use the shared `<ThemeButton />` component to ensure consistent UI and behaviour.
 
+```tsx
+import { ThemeButton } from '@/components/ThemeButton';
+
+<ThemeButton />
+```
+`<ThemeButton />` internally uses `useTheme` and is the preferred way to toggle the theme across the application.
+
+---
+
+## Styling guidelines
+- Always use Tailwind's `dark:` variants
+- Do not hardcode colors based on theme
+- Do not conditionally branch on `theme` for styling unless unavoidable
+
+Example:
+```tsx
+<div className="bg-white text-black dark:bg-neutral-900 dark:text-white">
+  Content
+</div>
+
+```
+
+---
+
+## Persistence and system preference
+- Theme choice is saved in `localStorage`
+- If no saved value exists, the system theme is used
