@@ -1,6 +1,6 @@
 # Noava Project Setup & Overview
 
-Welcome to **Noava**, our flashcard-based learning platform. This page documents the main versions, setup commands, secrets management, and project structure to help all team members get started quickly.
+Welcome to **Noava**, our flashcard-based learning platform built specifically for schools and classroom environments. This page documents the main versions, setup commands, secrets templates, and project structure to help all team members get started quickly.
 
 ---
 
@@ -24,14 +24,14 @@ Welcome to **Noava**, our flashcard-based learning platform. This page documents
 
 ```json
 {
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=noava;Username=noava_app;Password=YourStrongPassword",
-    "AzureBlobStorage": "DefaultEndpointsProtocol=https;AccountName=account;AccountKey=key;EndpointSuffix=core.windows.net"
-  },
+    "ConnectionStrings": {
+        "NoavaDatabaseLocal": "",
+        "AzureBlobStorage": ""
+    },
   "Clerk": {
-    "SecretKeyDefault": "sk_test_"
-  },
-  "FrontendApiUrl": "https://"
+    "SecretKeyDefault": "",
+    "FrontendApiUrl": ""
+  }
 }
 ```
 
@@ -43,21 +43,21 @@ Once your `NoavaDbContext` and entity configurations are ready, run:
 
 ```powershell
 # Create the initial migration
-dotnet ef migrations add InitialCreate --project "noava"
+dotnet ef migrations add AddModelTable--project noava
 
 # Apply the migration to the database 
-dotnet ef database update --project "noava"
+dotnet ef database update --project noava
 
 # Show all migrations
-dotnet ef migrations list --project "noava"
+dotnet ef migrations list --project noava
 ```
 
-> Use a new migration name when adding new entities later like `AddDecksTable`
+> Use a new migration name when adding new entities like `AddDecksTable`
 
 ---
 
 ## 4. Route-Based Project Structure
-Noava is organized around routes, both in the frontend and backend. Each route corresponds to a page (frontend) or endpoint (backend) and has its own folder containing all code relevant to that route. Shared code, such as UI components, utility functions, or database models, is placed in common folders.
+Noava is organized around routes, both in the frontend and backend. Each route corresponds to a page (frontend) or endpoint (backend) and has its own folder containing all code relevant to that route. Shared code, such as UI components, utility functions, or database models, are placed in common folders.
 
 ```bash
 /frontend/src
@@ -76,9 +76,16 @@ Noava is organized around routes, both in the frontend and backend. Each route c
 │   ├─ /Decks
 │   ├─ /Cards
 │   └─ /Login
+├─ /Mappers
+│   ├─ /Decks
+│   ├─ /Cards
 ├─ /Models
+│   ├─ /Enums
+│   ├─ /Requests
+│   ├─ /Decks
 ├─ /DTOs
-├─ /Migrations
+│   ├─ /Request
+│   ├─ /Response
 ├─ /Repositories
 │   ├─ /Decks
 │   ├─ /Cards
@@ -94,4 +101,4 @@ Noava is organized around routes, both in the frontend and backend. Each route c
 ```
 
 ## 5. Swagger API UI
-Our backend API documentation can be found by starting the .NET backend application and navigating to http://localhost:5000/swagger/index.html in your browser.
+Our backend API documentation can be found by starting the .NET backend application and navigating to http://localhost:5000/swagger/index.html in your browser. This is only available in dev.
