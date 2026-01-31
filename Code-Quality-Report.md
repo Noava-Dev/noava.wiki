@@ -4,6 +4,7 @@ This wiki collects common coding mistakes and improvements found in our projects
 
 ---
 
+[(Commit)](https://github.com/Noava-Dev/noava/commit/aa49aeb7b4e56c7cdeb7ff9daacbffad25b24687#diff-9bb91ba3d49776b4c66cc01e92e5b41039fd22c7089a88a8dc2877a4b3cfb09e)
 - Keep AppRoutes structured and documented for quick extensibility
 - Using Enums instead `as const` objects (DeckVisibility, InvitationStatus)
 - Using normal imports instead of type imports (`import { type Deck }`)
