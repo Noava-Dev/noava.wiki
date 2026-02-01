@@ -12,6 +12,7 @@ This wiki collects common coding mistakes and improvements found in our projects
 
 [colors, design streamlining home, faq, settings](https://github.com/Noava-Dev/noava/commit/1e1ef0235bc77686a669a26a29710fb399794f24)
 - Use colors defined in tailwind.config.js
+- Add colors if necessary but discuss first
 - Use other pages as an example for styling
 - Avoid tailwind default colors where possible
 - Always look if the component you're making already exists
