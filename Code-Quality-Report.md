@@ -9,3 +9,11 @@ This wiki collects common coding mistakes and improvements found in our projects
 - Using Enums instead `as const` objects (DeckVisibility, InvitationStatus)
 - Using normal imports instead of type imports (`import { type Deck }`)
 - Remove all console logs as soon as you are done with them
+
+[colors, design streamlining home, faq, settings](https://github.com/Noava-Dev/noava/commit/1e1ef0235bc77686a669a26a29710fb399794f24)
+- Use colors defined in tailwind.config.js
+- Use other pages as an example for styling
+- Avoid tailwind default colors where possible
+- Always look if the component you're making already exists
+- Prevent unnecessary div nesting and experiment to understand the structure of your (imported) components
+- Add your components to logical subfolders if necessary (Example: NoavaFooter moved to /shared/components/navigation)
