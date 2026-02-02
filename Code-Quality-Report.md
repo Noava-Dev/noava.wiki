@@ -18,3 +18,7 @@ This wiki collects common coding mistakes and improvements found in our projects
 - Always look if the component you're making already exists
 - Prevent unnecessary div nesting and experiment to understand the structure of your (imported) components
 - Add your components to logical subfolders if necessary (Example: NoavaFooter moved to /shared/components/navigation)
+
+[Restructure backend to route-based](https://github.com/Noava-Dev/noava/commit/7236e30dad439b8947fcad0b1ac1ba7b0c9748f4)
+- Use <Skeleton /> component for loading state (Made by Brent, I just moved it to a component)
+- Updated folder structure to follow our agreed route-based architecture (See home wiki)
