@@ -57,48 +57,18 @@ dotnet ef migrations list --project noava
 ---
 
 ## 4. Route-Based Project Structure
-Noava is organized around routes, both in the frontend and backend. Each route corresponds to a page (frontend) or endpoint (backend) and has its own folder containing all code relevant to that route. Shared code, such as UI components, utility functions, or database models, are placed in common folders.
+Noava follows a **route-based structure**. This means code is organized by **feature/route**, not by technical layer alone. If something belongs to a route, it lives under that route’s folder. This keeps all logic for a feature discoverable in one place and avoids cross-folder scavenger hunts.  
 
+Example: Services directly or specifically related to Decks
 ```bash
-/frontend/src
-├─ /assets
-├─ /pages
-│   ├─ /Decks
-│   ├─ /Cards
-│   └─ /Login
-├─ /shared
-    ├─ /components
-    ├─ /hooks
-    ├─ /services
-
-/backend
-├─ /Controllers
-│   ├─ /Decks
-│   ├─ /Cards
-│   └─ /Login
-├─ /Mappers
-│   ├─ /Decks
-│   ├─ /Cards
-├─ /Models
-│   ├─ /Enums
-│   ├─ /Requests
-│   ├─ /Decks
-├─ /DTOs
-│   ├─ /Request
-│   ├─ /Response
-├─ /Repositories
-│   ├─ /Decks
-│   ├─ /Cards
-│   └─ /Login
-├─ /Services
-│   ├─ /Decks
-│   ├─ /Cards
-│   └─ /Login
-├─ /Data
-│   ├─ /Configurations
-│   ├─ NoavaDbContext.cs
-└─ Program.cs
+/Services/Decks
+├─ DeckService.cs
+├─ IDeckService.cs
 ```
+
+> Use distinct names for models and namespaces, and never give a namespace the same name as a type, as this causes ambiguous references and hard-to-diagnose compiler errors.
+
+---
 
 ## 5. Swagger API UI
 Our backend API documentation can be found by starting the .NET backend application and navigating to http://localhost:5000/swagger/index.html in your browser. This is only available in dev.
