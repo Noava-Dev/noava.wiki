@@ -23,6 +23,7 @@ This wiki collects common coding mistakes and improvements found in our projects
 - Use <Skeleton /> component for loading state (Made by Brent, I just moved it to a component)
 - Updated folder structure to follow our agreed route-based architecture (See home wiki)
 
+[secondary colors, backbutton, emptystate](https://github.com/Noava-Dev/noava/commit/22cb818361011b372b3f29f3b22841ed78ab31d2)
 - Added `<BackButton/>` component
 - Added secondary colors to tailwind config
 - Added `<EmptyState/>` component for empty search results
