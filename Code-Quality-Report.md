@@ -23,6 +23,6 @@ This wiki collects common coding mistakes and improvements found in our projects
 - Use <Skeleton /> component for loading state (Made by Brent, I just moved it to a component)
 - Updated folder structure to follow our agreed route-based architecture (See home wiki)
 
-- Added `<BackButton/>`
+- Added `<BackButton/>` component
 - Added secondary colors to tailwind config
-- Added <EmptyState/> component for empty search results
+- Added `<EmptyState/>` component for empty search results
