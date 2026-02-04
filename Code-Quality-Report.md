@@ -33,3 +33,8 @@ This wiki collects common coding mistakes and improvements found in our projects
 - Use "dismissible" in Modals to show a close button "X" in the top right and "popup" prop to create action popups
 - Use namespace level language references for common translation like close, yes, delete, ... (e.g. "common:actions.close")
 - Always refer to already created components and pages and copy components and designs that are similar to what you're making
+
+[move language keys to common, remove  dupes](https://github.com/Noava-Dev/noava/commit/5d2211a7e544f514477b1663ccf116cc273ffbd2)
+- Prevent any duplicate language keys
+- Always check common for already existing duplicate keys (like actions: "Delete", "Update", "Cancel")
+- After generating your language json file check for duplicates and move any keys logically to common if they do not exist yet
