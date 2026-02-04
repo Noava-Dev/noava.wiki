@@ -30,5 +30,5 @@ This wiki collects common coding mistakes and improvements found in our projects
 
 language additions, modal fixes
 - Always assume there is an easy built-in way to do anything related to flowbite
-- Use dismissible in Modals to show a close button "X" in the top right
+- Use "dismissible" in Modals to show a close button "X" in the top right and "popup" prop to create action popups
 - Use namespace level language references for common translation like close, yes, delete, ... (e.g. "common:actions.close")
