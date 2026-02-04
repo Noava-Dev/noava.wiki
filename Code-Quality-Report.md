@@ -32,3 +32,4 @@ language additions, modal fixes
 - Always assume there is an easy built-in way to do anything related to flowbite (Scroll down the pages in components and scan for what you need or use CTRL+F)
 - Use "dismissible" in Modals to show a close button "X" in the top right and "popup" prop to create action popups
 - Use namespace level language references for common translation like close, yes, delete, ... (e.g. "common:actions.close")
+- Always refer to already created components and pages and copy components and designs that are similar to what you're making
