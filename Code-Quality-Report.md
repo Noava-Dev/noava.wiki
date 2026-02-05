@@ -38,3 +38,14 @@ This wiki collects common coding mistakes and improvements found in our projects
 - Prevent any duplicate language keys
 - Always check common for already existing duplicate keys (like actions: "Delete", "Update", "Cancel")
 - After generating your language json file check for duplicates and move any keys logically to common if they do not exist yet
+
+[refactored schools backend](https://github.com/Noava-Dev/noava/commit/c98218b4c2f6fb46e71f15519d3a188c1b284d09)
+- Use already existing features as an example for both your frontend and backend to keep everything streamlined
+- Do not trust AI to show you the best way to do something, use it as inspiration if you don't know how to start or what to do next
+- Do not copy paste AI generated code. Write it out yourself so you are aware of what is being written and can catch mistakes
+- DTO's should only have a Request and Response DTO
+- Respect Controller-Service-Repository hierarchy (Controller = receiving and sending data, Service = Manipulating, transforming, preparing data, Repository = Database interaction only)
+- Use try-catches and logical exception handling
+- Split up logic if something becomes too complex or big
+- Do not overuse navigation properties. Always think about why you do something and don't blindly add things just because AI said so
+- PLEASE TALK TO YOUR FELLOW TEAM MEMBERS IF YOU HAVE QUESTIONS OR NEED HELP THERE IS NO SHAME IN IT
